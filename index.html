@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -11,7 +12,7 @@
 header{background:linear-gradient(135deg,var(--deep),#285747);color:#fff;text-align:center;padding:34px 18px 28px}
 .brand{font-size:clamp(23px,6vw,34px);letter-spacing:2px;margin:0}.sub{color:#ead8a8;font:12px Arial,sans-serif;letter-spacing:3px;margin-top:10px}
 nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px;background:#eae2d2}
-nav a{color:var(--green);text-decoration:none;font: bold 13px Arial,sans-serif;padding:8px 10px}
+nav a{color:var(--green);text-decoration:none;font:bold 13px Arial,sans-serif;padding:8px 10px}
 main{max-width:850px;margin:auto;padding:22px 16px 50px}
 .intro{text-align:center;padding:14px 8px 24px}.intro h1{font-size:27px;color:var(--green);font-weight:normal;margin:8px}.intro p{line-height:1.6;color:var(--muted);max-width:620px;margin:10px auto}
 .panel{background:#fff;border:1px solid #e7ddc9;border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 8px 24px #26352f0b}
@@ -19,10 +20,14 @@ h2{font-size:22px;font-weight:normal;color:var(--green);margin:0 0 10px}.hint{fo
 button,.cta{border:0;border-radius:999px;background:var(--green);color:#fff;padding:13px 20px;font:bold 14px Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-block;margin-top:10px}
 button:hover,.cta:hover{background:#285747}.secondary{background:var(--plum)}.center{text-align:center}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
-.card{min-height:165px;border-radius:12px;background:linear-gradient(145deg,#234b3e,#102a24);border:2px solid var(--gold);color:#f8e8bd;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:12px}
+.card{min-height:190px;border-radius:12px;background:linear-gradient(145deg,#234b3e,#102a24);border:2px solid var(--gold);color:#f8e8bd;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:12px;overflow:hidden;position:relative}
+.card-art{width:100%;height:112px;object-fit:cover;border-radius:8px;margin-bottom:9px;border:1px solid #d7b56d;display:block}
 .card .symbol{font-size:34px;margin-bottom:10px}.card strong{font-size:14px}.card small{font:11px Arial,sans-serif;color:#e4d5b5;margin-top:7px}
 .result{line-height:1.65;font-size:15px}.result h3{color:var(--plum);font-weight:normal;margin-bottom:3px}
 .prices{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.price{background:#f7f2e8;border-radius:14px;padding:16px}.price strong{font-size:24px;color:var(--green)}
+.price .price-note{font:12px Arial,sans-serif;color:var(--muted);margin-top:5px}
+.price .price-image{width:100%;height:112px;object-fit:cover;border-radius:10px;margin-bottom:10px}
+.price .cta{margin-top:8px}
 footer{text-align:center;background:var(--deep);color:#ead8a8;padding:24px;font:12px Arial,sans-serif;line-height:1.8}
 input{padding:12px;border:1px solid #d8cfbd;border-radius:10px;width:100%;font-size:15px;margin:8px 0}
 @media(max-width:560px){.cards{gap:6px}.card{min-height:145px;padding:8px}.card .symbol{font-size:27px}.prices{grid-template-columns:1fr}}
@@ -30,47 +35,72 @@ input{padding:12px;border:1px solid #d8cfbd;border-radius:10px;width:100%;font-s
 </head>
 <body>
 <header>
-  <p class="brand">EU SOU CURAR A ALMA</p>
-  <div class="sub">ESPIRITUALIDADE • AUTOCONHECIMENTO • ACOLHIMENTO</div>
+<p class="brand">EU SOU CURAR A ALMA</p>
+<div class="sub">ESPIRITUALIDADE • AUTOCONHECIMENTO • ACOLHIMENTO</div>
 </header>
-<nav><a href="#carta">Carta do dia</a><a href="#tiragem">Jogar cartas</a><a href="#planos">Planos</a><a href="#contato">Contato</a></nav>
+<nav>
+<a href="#carta">Carta do dia</a>
+<a href="#tiragem">Jogar cartas</a>
+<a href="#planos">Planos</a>
+<a href="#contato">Contato</a>
+</nav>
 <main>
 <section class="intro">
-  <div style="color:#b28d45;font-size:25px">✧ ✦ ✧</div>
-  <h1>Um momento de conexão com sua essência</h1>
-  <p>Respire, acalme os pensamentos e permita-se refletir. As cartas são instrumentos simbólicos de autoconhecimento e reflexão — não determinam seu destino.</p>
+<div style="color:#b28d45;font-size:25px">✧ ✦ ✧</div>
+<h1>Um momento de conexão com sua essência</h1>
+<p>Respire, acalme os pensamentos e permita-se refletir. As cartas são instrumentos simbólicos de autoconhecimento e reflexão — não determinam seu destino.</p>
 </section>
+
 <section class="panel center" id="carta">
-  <h2>✧ Sua carta do dia ✧</h2>
-  <p class="hint">Escolha um momento tranquilo e revele uma mensagem para inspirar seu dia.</p>
-  <div id="daily" class="cards" style="grid-template-columns:1fr;max-width:210px;margin:18px auto"></div>
-  <div id="dailyText" class="result"></div>
-  <button onclick="drawDaily()">Revelar minha carta</button>
+<h2>✧ Sua carta do dia ✧</h2>
+<p class="hint">Escolha um momento tranquilo e revele uma mensagem para inspirar seu dia.</p>
+<div id="daily" class="cards" style="grid-template-columns:1fr;max-width:210px;margin:18px auto"></div>
+<div id="dailyText" class="result"></div>
+<button onclick="drawDaily()">Revelar minha carta</button>
 </section>
+
 <section class="panel center" id="tiragem">
-  <h2>✧ Tiragem de três cartas ✧</h2>
-  <p class="hint">Uma leitura simbólica para refletir sobre passado, presente e caminhos possíveis.</p>
-  <button onclick="drawThree()">Abrir minhas cartas</button>
-  <div id="three" class="cards"></div>
-  <div id="reading" class="result"></div>
+<h2>✧ Tiragem de três cartas ✧</h2>
+<p class="hint">Uma leitura simbólica para refletir sobre passado, presente e caminhos possíveis.</p>
+<button onclick="drawThree()">Abrir minhas cartas</button>
+<div id="three" class="cards"></div>
+<div id="reading" class="result"></div>
 </section>
+
 <section class="panel" id="planos">
-  <h2>Leituras e acesso especial</h2>
-  <p class="hint">Escolha a experiência que deseja conhecer. Os pagamentos ainda precisam ser configurados antes de aceitar cobranças pelo aplicativo.</p>
-  <div class="prices">
-    <div class="price"><h3>Leitura individual</h3><strong>R$  —</strong><p class="hint">Atendimento personalizado. Consulte valores, agenda e forma de pagamento pelo WhatsApp.</p><a class="cta" href="https://wa.me/5553997016139?text=Olá!%20Quero%20informações%20sobre%20uma%20leitura." target="_blank" rel="noopener">Consultar leitura</a></div>
-    <div class="price"><h3>Assinatura mensal</h3><strong>Em breve</strong><p class="hint">Conteúdos e experiências especiais para assinantes. A assinatura será ativada após a configuração da plataforma de pagamentos.</p><a class="cta secondary" href="https://wa.me/5553997016139?text=Olá!%20Quero%20saber%20sobre%20a%20assinatura." target="_blank" rel="noopener">Tenho interesse</a></div>
-  </div>
+<h2>Leituras e acesso especial</h2>
+<p class="hint">Escolha a experiência que deseja conhecer. Os pagamentos ainda precisam ser configurados antes de aceitar cobranças pelo aplicativo.</p>
+<div class="prices">
+<div class="price">
+<img class="price-image" src="https://images.unsplash.com/photo-1600428853876-fb5a850b444f?auto=format&fit=crop&w=900&q=85" alt="Cartas de tarot" onerror="this.style.display='none'">
+<h3>Leitura individual</h3>
+<strong>R$ 159,00</strong>
+<p class="price-note">Atendimento completo e personalizado</p>
+<p class="hint">Leitura de baralhos, tarô e oráculos por videochamada no WhatsApp. Consulte a disponibilidade de agenda.</p>
+<a class="cta" href="https://wa.me/5553997016139?text=Olá!%20Quero%20informações%20sobre%20uma%20leitura." target="_blank" rel="noopener">Consultar leitura</a>
+</div>
+<div class="price">
+<img class="price-image" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=85" alt="Natureza e espiritualidade">
+<h3>Assinatura mensal</h3>
+<strong>Em breve</strong>
+<p class="hint">Conteúdos e experiências especiais para assinantes. A assinatura será ativada após a configuração da plataforma de pagamentos.</p>
+<a class="cta secondary" href="https://wa.me/5553997016139?text=Olá!%20Quero%20saber%20sobre%20a%20assinatura." target="_blank" rel="noopener">Tenho interesse</a>
+</div>
+</div>
 </section>
+
 <section class="panel center" id="contato">
-  <h2>Vamos conversar?</h2>
-  <p class="hint">Para informações sobre consultas, trabalhos espirituais e agenda.</p>
-  <a class="cta" href="https://wa.me/5553997016139" target="_blank" rel="noopener">Falar pelo WhatsApp</a>
-  <p class="hint" style="margin-top:14px">Instagram: @eu_sou_curar_a_alma</p>
+<h2>Vamos conversar?</h2>
+<p class="hint">Para informações sobre consultas, trabalhos espirituais e agenda.</p>
+<a class="cta" href="https://wa.me/5553997016139" target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+<p class="hint" style="margin-top:14px">Instagram: @eu_sou_curar_a_alma</p>
 </section>
+
 <p class="hint center">Este conteúdo é voltado ao entretenimento e autoconhecimento. Não substitui orientação médica, psicológica, jurídica ou financeira.</p>
 </main>
+
 <footer>EU SOU CURAR A ALMA<br>Que haja axé, paz, luz e caminhos abertos. ✧</footer>
+
 <script>
 const deck=[
 ["O Louco","Novos começos, espontaneidade e coragem para experimentar.","✧"],
@@ -96,10 +126,34 @@ const deck=[
 ["O Julgamento","Reconheça aprendizados e responda ao chamado de renovação.","♢"],
 ["O Mundo","Conclusão de ciclo, integração e reconhecimento do caminho.","◎"]
 ];
-function pick(){return deck[Math.floor(Math.random()*deck.length)]}
-function cardHTML(c){return `<div class="card"><div class="symbol">${c[2]}</div><strong>${c[0]}</strong><small>✧ EU SOU CURAR A ALMA ✧</small></div>`}
-function drawDaily(){const c=pick();document.getElementById('daily').innerHTML=cardHTML(c);document.getElementById('dailyText').innerHTML=`<h3>${c[0]}</h3><p>${c[1]}</p>`}
-function drawThree(){let cs=[...deck].sort(()=>Math.random()-.5).slice(0,3);document.getElementById('three').innerHTML=cs.map(cardHTML).join('');document.getElementById('reading').innerHTML=cs.map((c,i)=>`<h3>${['Passado','Presente','Caminho possível'][i]} — ${c[0]}</h3><p>${c[1]}</p>`).join('')}
+
+function pick(){
+return deck[Math.floor(Math.random()*deck.length)];
+}
+
+function cardArtwork(c){
+const safe=c[0].replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 190"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102a24"/><stop offset="1" stop-color="#553b58"/></linearGradient><radialGradient id="r"><stop stop-color="#f3d995" stop-opacity=".9"/><stop offset="1" stop-color="#d7b56d" stop-opacity="0"/></radialGradient></defs><rect width="320" height="190" rx="16" fill="url(#g)"/><circle cx="160" cy="82" r="70" fill="url(#r)"/><rect x="13" y="12" width="294" height="166" rx="12" fill="none" stroke="#d7b56d" stroke-width="2"/><path d="M160 27 L171 68 L212 82 L171 96 L160 137 L149 96 L108 82 L149 68Z" fill="none" stroke="#f4dfad" stroke-width="2"/><circle cx="160" cy="82" r="24" fill="none" stroke="#f4dfad" stroke-width="2"/><text x="160" y="158" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#f8e8bd">${safe}</text></svg>`;
+return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+}
+
+function cardHTML(c){
+return `<div class="card"><img class="card-art" src="${cardArtwork(c)}" alt="Ilustração simbólica da carta ${c[0]}"><div class="symbol">${c[2]}</div><strong>${c[0]}</strong><small>✧ EU SOU CURAR A ALMA ✧</small></div>`;
+}
+
+function drawDaily(){
+const c=pick();
+document.getElementById('daily').innerHTML=cardHTML(c);
+document.getElementById('dailyText').innerHTML=`<h3>${c[0]}</h3><p>${c[1]}</p>`;
+}
+
+function drawThree(){
+let cs=[...deck].sort(()=>Math.random()-.5).slice(0,3);
+document.getElementById('three').innerHTML=cs.map(cardHTML).join('');
+document.getElementById('reading').innerHTML=cs.map((c,i)=>`<h3>${['Passado','Presente','Caminho possível'][i]} — ${c[0]}</h3><p>${c[1]}</p>`).join('');
+}
+
 drawDaily();
 </script>
-</body></html>
+</body>
+</html>
